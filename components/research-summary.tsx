@@ -17,42 +17,42 @@ const focusAreas = [
   {
     icon: Microscope,
     title: 'THz Metamaterial Biosensors',
-    desc: 'Terahertz metamaterial biosensors for cancer cell detection.',
-  },
-  {
-    icon: BrainCircuit,
-    title: 'Explainable ML Sensing',
-    desc: 'Explainable machine learning assisted electromagnetic sensing.',
-  },
-  {
-    icon: Radar,
-    title: 'mmWave Antenna Arrays',
-    desc: 'mmWave antenna arrays for radar applications.',
-  },
-  {
-    icon: Antenna,
-    title: 'High-Gain Antenna Systems',
-    desc: 'High-gain antenna systems for wireless communication.',
-  },
-  {
-    icon: Layers,
-    title: 'Metamaterial Absorbers',
-    desc: 'Metamaterial absorbers for RF and microwave applications.',
-  },
-  {
-    icon: Plane,
-    title: 'Structural Health Monitoring',
-    desc: 'Structural health monitoring and aircraft crack detection.',
+    desc: 'Terahertz metamaterial absorbers and biosensors for multi-cancer cell and bio-sensing.',
   },
   {
     icon: HeartPulse,
-    title: 'Biomedical EM Sensors',
-    desc: 'Biomedical electromagnetic sensors for diagnostics.',
+    title: 'Photonic MZI Biosensors',
+    desc: 'Reconfigurable silicon photonic Mach-Zehnder interferometer biosensors with Sb2Se3 biasing.',
   },
   {
     icon: SlidersHorizontal,
-    title: 'RF & Microwave Optimization',
-    desc: 'RF and microwave device optimization.',
+    title: 'Programmable Photonic Circuits',
+    desc: 'Zero-static-power Sb2Se3 phase-change photonic circuits and SU(4) Clements mesh MAC engines.',
+  },
+  {
+    icon: Layers,
+    title: 'Metamaterial & Metasurface Absorbers',
+    desc: 'Multi-resonant microwave and terahertz metamaterial absorbers and functional metasurfaces.',
+  },
+  {
+    icon: BrainCircuit,
+    title: 'Explainable ML for EM & Sensing',
+    desc: 'Machine learning and explainable AI (SHAP) for terahertz sensing and EM/structural analysis.',
+  },
+  {
+    icon: Plane,
+    title: 'Perovskite & Optoelectronics',
+    desc: 'Optoelectronic and bandgap/interface optimization of lead-free and bilayer perovskite solar cells.',
+  },
+  {
+    icon: Antenna,
+    title: 'mmWave & Antenna Arrays',
+    desc: 'CMA-driven 77 GHz mmWave patch arrays, dual-band antennas, and aerospace structural health monitoring.',
+  },
+  {
+    icon: Radar,
+    title: 'RF & Embedded EM Systems',
+    desc: 'CST Studio Suite, Lumerical, and SCAPS-1D modeling alongside RF and embedded hardware integration.',
   },
 ]
 
@@ -63,7 +63,7 @@ export function ResearchSummary() {
         <SectionHeading
           eyebrow="Research Summary"
           title="What I'm researching"
-          description="My current research focuses on advancing electromagnetic systems across biosensing, radar, and wireless communication."
+          description="My research focuses on metamaterials, photonic & MZI sensing, programmable optical circuits, and electromagnetic systems, enhanced antenna gain ,cma analysis antenna."
         />
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
