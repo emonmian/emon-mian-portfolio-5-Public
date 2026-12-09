@@ -12,14 +12,14 @@ import { SectionHeading } from '@/components/section-heading'
 import { Reveal } from '@/components/reveal'
 
 const topics = [
-  { icon: Microscope, title: 'THz Biosensors', desc: 'Terahertz sensing for biological detection' },
-  { icon: FlaskConical, title: 'Cancer Cell Detection', desc: 'ML-assisted multi-cancer bio-sensing' },
-  { icon: Layers, title: 'Metamaterial Absorbers', desc: 'Multi-resonant absorber design' },
-  { icon: Radar, title: 'mmWave Radar Systems', desc: 'High-frequency radar sensing' },
-  { icon: Antenna, title: 'High Gain Antenna Arrays', desc: 'Patch and array antenna design' },
-  { icon: Plane, title: 'Aircraft Crack Detection', desc: 'Structural health monitoring' },
-  { icon: Radio, title: 'Wireless Communication', desc: 'RF and aerospace comms' },
-  { icon: BrainCircuit, title: 'Explainable ML', desc: 'Interpretable models for sensing' },
+  { icon: Microscope, title: 'THz & Photonic Biosensors', desc: 'Terahertz metamaterial and silicon photonic MZI biosensing for label-free and cancer cell detection' },
+  { icon: FlaskConical, title: 'Programmable Photonic Circuits', desc: 'Zero-static-power Sb2Se3 phase-change photonics and SU(4) Clements mesh MAC engines' },
+  { icon: Layers, title: 'Optical & Fiber Sensing', desc: 'Optical sensing, fibre lasers, and nonlinear optics for high-sensitivity wave and environmental monitoring' },
+  { icon: Radar, title: 'Metamaterial & Metasurface Absorbers', desc: 'Multi-resonant microwave and terahertz metamaterial absorbers and functional metasurfaces' },
+  { icon: Antenna, title: 'Explainable ML & Optoelectronics', desc: 'Explainable AI/ML for sensing and perovskite/optoelectronic device optimization' },
+  { icon: Plane, title: 'mmWave & Antenna Arrays', desc: 'CMA-driven 77 GHz mmWave arrays and high-gain antennas for radar and aerospace sensing' },
+  { icon: Radio, title: 'Structural Health & RF Systems', desc: 'Aerospace structural health monitoring, RF/microwave systems, and embedded hardware' },
+  { icon: BrainCircuit, title: 'Photonic & EM Simulation', desc: 'Modeling and design with Lumerical, CST Studio Suite, SCAPS-1D, and MATLAB' },
 ]
 
 export function Research() {
@@ -29,7 +29,7 @@ export function Research() {
         <SectionHeading
           eyebrow="Research Interests"
           title="Areas of focus"
-          description="Research interests spanning antennas, radar sensing, metamaterials, and wireless communication systems."
+          description="Research interests spanning integrated & fiber photonics, MZI & THz biosensing, metamaterials, nonlinear optics, and electromagnetic systems."
         />
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
