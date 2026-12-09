@@ -1,8 +1,16 @@
 'use client'
 
-import { motion } from 'framer-motion'
+import { useEffect, useState } from 'react'
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { Eye, Mail, ArrowRight } from 'lucide-react'
 import { LinkedInIcon, ScholarIcon } from '@/components/brand-icons'
+
+const roles = [
+  'Photonic & Metamaterial Enthusiast',
+  'MZI Optical Sensing & Nonlinear Photonics',
+  'THz & EM Engineering',
+  'RF and Microwave Enthusiast',
+]
 
 const stats = [
   { value: '4+', label: 'Conference Publications' },
@@ -12,6 +20,16 @@ const stats = [
 ]
 
 export function Hero() {
+  const [roleIndex, setRoleIndex] = useState(0)
+  const prefersReducedMotion = useReducedMotion()
+
+  useEffect(() => {
+    const interval = window.setInterval(() => {
+      setRoleIndex((index) => (index + 1) % roles.length)
+    }, 3000)
+    return () => window.clearInterval(interval)
+  }, [])
+
   return (
     <section
       id="home"
@@ -51,24 +69,35 @@ export function Hero() {
               Md. Emon Mian
             </h1>
 
-            <div className="mt-4 flex items-center justify-center lg:justify-start">
-              <motion.span
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.4 }}
-                className="gradient-text font-heading text-xl font-semibold sm:text-2xl md:text-3xl"
-              >
-                Photonic &amp; Metamaterial Systems Researcher | Optical Sensing, THz &amp; EM Engineering
-              </motion.span>
+            <div className="mt-4 grid font-heading text-xl font-semibold sm:text-2xl md:text-3xl">
+              <span className="sr-only">{roles.join('. ')}</span>
+              <span aria-hidden="true" className="invisible col-start-1 row-start-1">
+                MZI Optical Sensing &amp; Nonlinear Photonics|
+              </span>
+              <div aria-hidden="true" className="col-start-1 row-start-1">
+                <AnimatePresence mode="wait" initial={false}>
+                  <motion.span
+                    key={roleIndex}
+                    initial={prefersReducedMotion ? false : { opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: prefersReducedMotion ? 0 : 0.35 }}
+                    className="gradient-text"
+                  >
+                    {roles[roleIndex]}
+                  </motion.span>
+                </AnimatePresence>
+                <span className="ml-1 text-primary motion-safe:animate-pulse">|</span>
+              </div>
             </div>
 
             <p className="mt-6 max-w-2xl text-pretty leading-relaxed text-muted-foreground sm:text-lg">
-              Research interests span metamaterials, terahertz and photonic biosensors,
-              reconfigurable and programmable photonic circuits (MZI / Sb2Se3), and
-              optical and fibre sensing. Interested in pursuing a Master of Science
-              by Research in Photonics, focused on fibre lasers, optical sensing, and
-              nonlinear optics, for the January 2027 intake. This work is supported
-              by a background in antennas, RF/mmWave engineering, and embedded hardware.
+              Passionate about exploring metamaterials, photonics, and optical &amp; terahertz
+              sensing systems. I enjoy working with electromagnetic and photonic simulations
+              using CST Studio Suite and Lumerical, designing MZI-based photonic circuits,
+              and integrating embedded hardware for sensing and aerospace applications.
+              Currently focused on metamaterials, optical &amp; MZI sensing, nonlinear photonics,
+              and electromagnetic research, alongside RF, mmWave, and antenna design.
             </p>
 
             <div className="mt-8 flex flex-wrap items-center justify-center gap-3 lg:justify-start">
