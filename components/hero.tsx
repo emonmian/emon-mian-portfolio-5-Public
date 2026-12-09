@@ -1,15 +1,15 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { motion } from 'framer-motion'
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { Eye, Mail, ArrowRight } from 'lucide-react'
 import { LinkedInIcon, ScholarIcon } from '@/components/brand-icons'
 
 const roles = [
-  'RF & Microwave Engineering Enthusiast',
-  'Antenna & Electromagnetic Researcher',
-  'RF & Embedded Systems Engineer',
-  'Electrical Engineer',
+  'Photonic & Metamaterial Enthusiast',
+  'MZI Optical Sensing & Nonlinear Photonics',
+  'THz & EM Engineering',
+  'RF and Microwave Enthusiast',
 ]
 
 const stats = [
@@ -21,13 +21,13 @@ const stats = [
 
 export function Hero() {
   const [roleIndex, setRoleIndex] = useState(0)
+  const prefersReducedMotion = useReducedMotion()
 
   useEffect(() => {
-    const id = setInterval(
-      () => setRoleIndex((i) => (i + 1) % roles.length),
-      2600,
-    )
-    return () => clearInterval(id)
+    const interval = window.setInterval(() => {
+      setRoleIndex((index) => (index + 1) % roles.length)
+    }, 3000)
+    return () => window.clearInterval(interval)
   }, [])
 
   return (
@@ -69,27 +69,35 @@ export function Hero() {
               Md. Emon Mian
             </h1>
 
-            <div className="mt-4 flex h-8 items-center justify-center overflow-hidden sm:h-10 lg:justify-start">
-              <motion.span
-                key={roleIndex}
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -20 }}
-                transition={{ duration: 0.4 }}
-                className="gradient-text font-heading text-xl font-semibold sm:text-2xl md:text-3xl"
-              >
-                {roles[roleIndex]}
-              </motion.span>
+            <div className="mt-4 grid font-heading text-xl font-semibold sm:text-2xl md:text-3xl">
+              <span className="sr-only">{roles.join('. ')}</span>
+              <span aria-hidden="true" className="invisible col-start-1 row-start-1">
+                MZI Optical Sensing &amp; Nonlinear Photonics|
+              </span>
+              <div aria-hidden="true" className="col-start-1 row-start-1">
+                <AnimatePresence mode="wait" initial={false}>
+                  <motion.span
+                    key={roleIndex}
+                    initial={prefersReducedMotion ? false : { opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: prefersReducedMotion ? 0 : 0.35 }}
+                    className="gradient-text"
+                  >
+                    {roles[roleIndex]}
+                  </motion.span>
+                </AnimatePresence>
+                <span className="ml-1 text-primary motion-safe:animate-pulse">|</span>
+              </div>
             </div>
 
             <p className="mt-6 max-w-2xl text-pretty leading-relaxed text-muted-foreground sm:text-lg">
-              RF and Microwave Engineering enthusiast with hands-on experience in
-              antenna design, electromagnetic simulation, and metamaterial-based
-              sensing systems. Experienced in CST Studio Suite, antenna
-              optimization, RF communication, and embedded hardware integration
-              for aerospace and biomedical applications. Currently focused on
-              radar sensing, metamaterials, mmWave antennas, structural health
-              monitoring, and advanced electromagnetic research.
+              Passionate about exploring metamaterials, photonics, and optical &amp; terahertz
+              sensing systems. I enjoy working with electromagnetic and photonic simulations
+              using CST Studio Suite and Lumerical, designing MZI-based photonic circuits,
+              and integrating embedded hardware for sensing and aerospace applications.
+              Currently focused on metamaterials, optical &amp; MZI sensing, nonlinear photonics,
+              and electromagnetic research, alongside RF, mmWave, and antenna design.
             </p>
 
             <div className="mt-8 flex flex-wrap items-center justify-center gap-3 lg:justify-start">

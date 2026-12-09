@@ -24,6 +24,25 @@ const journals = [
   },
 ]
 
+const manuscripts = [
+  {
+    title: 'Zero-Static-Power, Reconfigurable Silicon Photonic MZI Biosensor with 4-Bit Sb2Se3 Phase-Change Biasing for Multi-Stage Cancer Cell Detection',
+    researchArea: 'Silicon Photonics • MZI Biosensors • Phase-Change Materials',
+    manuscriptUrl: '/manuscripts/sb2se3-mzi-biosensor.pdf',
+  },
+  {
+    title: 'Zero-Static-Power 4-Bit Programmable Photonic MAC Engine Based on Ultra-Low-Loss Sb2Se3 Phase-Change Mach-Zehnder Interferometers in an SU(4) Clements Mesh',
+    researchArea: 'Photonic Computing • MZI Meshes • Phase-Change Materials',
+    manuscriptUrl: '/manuscripts/sb2se3-photonic-mac.pdf',
+  },
+  {
+    title: 'Characteristic Mode Analysis-Driven 77 GHz Millimeter-Wave Microstrip Patch Antenna Array for High-Sensitivity Aerospace Structural Health Monitoring',
+    researchArea: 'Millimeter-Wave Antennas • Characteristic Mode Analysis • Structural Health Monitoring',
+    manuscriptUrl: '/manuscripts/77ghz-antenna-array.pdf',
+    note: 'Still working on this manuscript/study now.',
+  },
+]
+
 const conferences = [
   {
     title: 'Multi-Resonant Metamaterial Absorber for C & X Bands',
@@ -106,20 +125,47 @@ export function Publications() {
                             DOI: {pub.doi}
                           </p>
                           {pub.publicationUrl && (
-                            <Button asChild size="sm" variant="outline">
-                              <a
-                                href={pub.publicationUrl}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                              >
-                                <ExternalLink data-icon="inline-start" />
-                                View Publication
-                              </a>
+                            <Button
+                              size="sm"
+                              variant="outline"
+                              nativeButton={false}
+                              render={<a href={pub.publicationUrl} target="_blank" rel="noopener noreferrer" />}
+                            >
+                              <ExternalLink data-icon="inline-start" />
+                              View Publication
                             </Button>
                           )}
                         </div>
                       </div>
                     )}
+                  </article>
+                </Reveal>
+              ))}
+              {manuscripts.map((pub, i) => (
+                <Reveal key={pub.title} delay={(journals.length + i) * 0.08}>
+                  <article className="glass gradient-border group rounded-2xl p-5 transition-all hover:shadow-lg">
+                    <div className="mb-2 flex flex-wrap items-start justify-between gap-3">
+                      <h4 className="flex-1 font-heading text-base font-semibold leading-snug text-foreground">
+                        {pub.title}
+                      </h4>
+                      <span className="mt-0.5 inline-flex shrink-0 items-center gap-1.5 rounded-full bg-primary/15 px-2.5 py-1 font-mono text-xs text-primary">
+                        Manuscript Ready
+                      </span>
+                    </div>
+                    <p className="text-xs text-muted-foreground/75">{pub.researchArea}</p>
+                    <div className="mt-3 flex flex-col items-start gap-3 text-sm leading-relaxed text-muted-foreground">
+                      <p>Manuscript Ready for Submission, 2026</p>
+                      {pub.note && <p>{pub.note}</p>}
+                      <Button
+                        size="sm"
+                        variant="outline"
+                        nativeButton={false}
+                        render={<a href={pub.manuscriptUrl} target="_blank" rel="noopener noreferrer" />}
+                      >
+                        <ExternalLink data-icon="inline-start" />
+                        View Manuscript
+                      </Button>
+                    </div>
                   </article>
                 </Reveal>
               ))}

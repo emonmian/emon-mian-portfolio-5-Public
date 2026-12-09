@@ -10,8 +10,8 @@ export function ResearchVision() {
       <div className="mx-auto max-w-6xl">
         <SectionHeading
           eyebrow="Research Vision"
-          title="Shaping the Future of Antennas, Radar & Electromagnetic Systems"
-          description="Advancing next-generation wireless communication, structural health monitoring, aerospace applications, and intelligent sensing systems."
+          title="Advancing Photonics, Metamaterials & Optical Sensing"
+          description="Exploring integrated and fiber photonics, functional metamaterials, label-free optical/THz biosensing, and electromagnetic systems."
         />
 
         <Reveal>
@@ -26,13 +26,13 @@ export function ResearchVision() {
                 </h3>
                 <div className="mt-4 space-y-4 text-muted-foreground">
                   <p className="leading-relaxed">
-                    My research aims to advance antenna engineering, electromagnetic sensing, radar systems, and metamaterial technologies for next-generation wireless communication, structural health monitoring, aerospace applications, and intelligent sensing systems.
+                    My research currently focuses on advancing photonics, functional metamaterials, and optical and terahertz biosensing—ranging from reconfigurable silicon photonic Mach-Zehnder interferometer (MZI) biosensors and zero-static-power Sb2Se3 phase-change photonic circuits to multi-resonant microwave and terahertz metamaterial absorbers.
                   </p>
                   <p className="leading-relaxed">
-                    I am particularly interested in high-gain antenna arrays, mmWave and radar technologies, electromagnetic absorbers, aircraft crack detection, and advanced simulation-driven RF system design using CST Studio Suite.
+                    I am particularly interested in label-free biomolecular and multi-stage cancer cell detection, programmable optical computing (SU(4) Clements meshes), optical sensing, and nonlinear/fiber photonics, supported by simulation-driven modeling in Lumerical, CST Studio Suite, and SCAPS-1D alongside explainable machine learning.
                   </p>
                   <p className="leading-relaxed">
-                    My long-term objective is to contribute to impactful interdisciplinary research that bridges electromagnetic theory, antenna innovation, and real-world engineering solutions.
+                    Building on my background in RF/mmWave antenna arrays, radar sensing, and aerospace structural health monitoring, my long-term goal is to bridge photonic, metamaterial, and electromagnetic engineering for next-generation sensing and optical computing applications.
                   </p>
                 </div>
               </div>
