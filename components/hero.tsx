@@ -1,16 +1,8 @@
 'use client'
 
-import { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
 import { Eye, Mail, ArrowRight } from 'lucide-react'
 import { LinkedInIcon, ScholarIcon } from '@/components/brand-icons'
-
-const roles = [
-  'RF & Microwave Engineering Enthusiast',
-  'Antenna & Electromagnetic Researcher',
-  'RF & Embedded Systems Engineer',
-  'Electrical Engineer',
-]
 
 const stats = [
   { value: '4+', label: 'Conference Publications' },
@@ -20,16 +12,6 @@ const stats = [
 ]
 
 export function Hero() {
-  const [roleIndex, setRoleIndex] = useState(0)
-
-  useEffect(() => {
-    const id = setInterval(
-      () => setRoleIndex((i) => (i + 1) % roles.length),
-      2600,
-    )
-    return () => clearInterval(id)
-  }, [])
-
   return (
     <section
       id="home"
@@ -69,27 +51,24 @@ export function Hero() {
               Md. Emon Mian
             </h1>
 
-            <div className="mt-4 flex h-8 items-center justify-center overflow-hidden sm:h-10 lg:justify-start">
+            <div className="mt-4 flex items-center justify-center lg:justify-start">
               <motion.span
-                key={roleIndex}
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -20 }}
                 transition={{ duration: 0.4 }}
                 className="gradient-text font-heading text-xl font-semibold sm:text-2xl md:text-3xl"
               >
-                {roles[roleIndex]}
+                Photonic &amp; Metamaterial Systems Researcher | Optical Sensing, THz &amp; EM Engineering
               </motion.span>
             </div>
 
             <p className="mt-6 max-w-2xl text-pretty leading-relaxed text-muted-foreground sm:text-lg">
-              RF and Microwave Engineering enthusiast with hands-on experience in
-              antenna design, electromagnetic simulation, and metamaterial-based
-              sensing systems. Experienced in CST Studio Suite, antenna
-              optimization, RF communication, and embedded hardware integration
-              for aerospace and biomedical applications. Currently focused on
-              radar sensing, metamaterials, mmWave antennas, structural health
-              monitoring, and advanced electromagnetic research.
+              Research interests span metamaterials, terahertz and photonic biosensors,
+              reconfigurable and programmable photonic circuits (MZI / Sb2Se3), and
+              optical and fibre sensing. Interested in pursuing a Master of Science
+              by Research in Photonics, focused on fibre lasers, optical sensing, and
+              nonlinear optics, for the January 2027 intake. This work is supported
+              by a background in antennas, RF/mmWave engineering, and embedded hardware.
             </p>
 
             <div className="mt-8 flex flex-wrap items-center justify-center gap-3 lg:justify-start">
