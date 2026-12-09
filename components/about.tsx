@@ -3,7 +3,6 @@ import {
   Radio,
   Layers,
   Microscope,
-  Radar,
   Waves,
   ScanSearch,
   Cpu,
@@ -17,14 +16,12 @@ const interests: {
   label: string
   highlight?: boolean
 }[] = [
-  { icon: Radio, label: 'RF & Microwave Engineering' },
-  { icon: Antenna, label: 'Antenna Design' },
-  { icon: Cpu, label: 'CST Studio Suite', highlight: true },
-  { icon: Radar, label: 'Radar Sensing' },
   { icon: Layers, label: 'Metamaterials' },
-  { icon: Microscope, label: 'THz Biosensing' },
-  { icon: ScanSearch, label: 'Aircraft Crack Detection' },
-  { icon: Waves, label: 'Electromagnetic Simulation' },
+  { icon: Microscope, label: 'Photonic & MZI Sensing' },
+  { icon: Waves, label: 'THz & Optical Systems' },
+  { icon: ScanSearch, label: 'Lumerical & CST Simulation', highlight: true },
+  { icon: Antenna, label: 'RF & Antenna Systems' },
+  { icon: Cpu, label: 'Embedded Hardware' },
 ]
 
 const education = [
@@ -54,37 +51,33 @@ export function About() {
       <div className="mx-auto max-w-6xl">
         <SectionHeading
           eyebrow="About Me"
-          title="Advancing Antennas, Radar & Electromagnetic Research"
-          description="RF and Research Analyst focused on antenna design, electromagnetic simulation, radar sensing, metamaterials, and next-generation wireless systems."
+          title="Exploring Photonics, Metamaterials ,Optical Sensing & Advancing Antennas"
+          description="Researcher and engineering graduate drawn to photonic circuits, optical & THz sensing, and metamaterials, with a foundation in electromagnetic simulation and RF/antenna systems."
         />
 
         <div className="grid gap-8 lg:grid-cols-5">
           <Reveal className="lg:col-span-3">
             <div className="glass gradient-border h-full rounded-2xl p-6 sm:p-8">
               <h3 className="font-heading text-xl font-semibold">
-                Passionate about advancing RF systems
+                Drawn to photonics, metamaterials, and optical sensing
               </h3>
               <p className="mt-4 leading-relaxed text-muted-foreground">
-                I am a graduate Electrical and Electronic Engineer from
-                Mymensingh Engineering College, University of Dhaka, with
-                experience in RF &amp; Microwave Engineering, Antenna Design,
-                Electromagnetic Simulation, Metamaterials, and THz Biosensing.
+                I am an Electrical and Electronic Engineering graduate from Mymensingh
+                Engineering College, University of Dhaka, with strong interest in
+                metamaterials, integrated and fiber photonics, optical and terahertz
+                sensing, and electromagnetic wave engineering.
               </p>
               <p className="mt-4 leading-relaxed text-muted-foreground">
-                My work focuses on antenna design, electromagnetic modeling, and
-                RF system development using CST Studio Suite. I have hands-on
-                experience in antenna simulation, optimization, telemetry
-                systems, RF communication, and full-wave electromagnetic
-                analysis for aerospace, wireless communication, radar, and
-                sensing applications.
+                I enjoy exploring photonic and electromagnetic simulations using
+                Lumerical and CST Studio Suite, working on MZI-based photonic concepts
+                and metamaterial structures, and connecting simulation ideas with
+                practical sensing and hardware systems.
               </p>
               <p className="mt-4 leading-relaxed text-muted-foreground">
-                My research interests include high-gain antenna arrays, radar
-                sensing technologies, aircraft crack detection, metamaterial
-                absorbers, mmWave systems, and advanced RF &amp; microwave
-                devices. I aim to contribute to next-generation wireless
-                communication, radar systems, and electromagnetic sensing
-                technologies through innovative research and engineering.
+                My research interests include optical and MZI biosensors,
+                programmable/nonlinear photonics, terahertz and microwave metamaterials,
+                and sensing applications, alongside prior work in antennas, RF/mmWave
+                systems, and embedded hardware.
               </p>
               <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
                 {interests.map((item) => (
