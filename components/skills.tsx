@@ -79,18 +79,35 @@ type Tool = {
   note: string
 }
 
-const featuredTool = {
-  icon: Waves,
-  name: 'CST Studio Suite',
-  note: 'Primary simulation platform',
-  description:
-    'Primary electromagnetic simulation environment for antenna, metamaterial, and absorber design — used for full-wave analysis, parametric sweeps, and field visualization across GHz and THz regimes.',
-}
+const featuredTools = [
+  {
+    icon: Waves,
+    name: 'CST Studio Suite',
+    label: 'Primary Platform',
+    note: 'Primary EM & Metamaterial Suite',
+    description:
+      'Full-wave electromagnetic simulation for antennas, metamaterial & THz absorbers, parametric sweeps, and field analysis.',
+  },
+  {
+    icon: Antenna,
+    name: 'Ansys HFSS',
+    label: 'Core Simulation',
+    note: '3D EM & Wave Solver',
+    description:
+      'High-frequency 3D electromagnetic simulation and wave/scattering analysis for antennas, RF/mmWave, and metamaterials.',
+  },
+  {
+    icon: Zap,
+    name: 'Lumerical',
+    label: 'Core Simulation',
+    note: 'Photonic & Optical Simulation',
+    description:
+      'Photonic device, waveguide/MZI, and optical/terahertz simulation and mode/circuit modeling.',
+  },
+]
 
 const tools: Tool[] = [
-  { icon: Antenna, name: 'Ansys HFSS', note: 'Full-wave EM solver' },
   { icon: Signal, name: 'ADS', note: 'RF/microwave circuits' },
-  { icon: Zap, name: 'Lumerical', note: 'Photonics & THz' },
   { icon: Sigma, name: 'MATLAB', note: 'Analysis & scripting' },
   { icon: LineChart, name: 'OriginPro', note: 'Scientific plotting' },
   { icon: BookMarked, name: 'EndNote', note: 'Reference management' },
@@ -201,53 +218,53 @@ export function Skills() {
               Research Tools &amp; Software
             </h3>
           </Reveal>
-          <div className="grid gap-5 lg:grid-cols-3">
-            {/* Featured CST card */}
-            <Reveal className="lg:row-span-2">
-              <div className="glass gradient-border group relative flex h-full flex-col justify-between overflow-hidden rounded-2xl p-7">
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-full bg-primary/20 blur-3xl transition-opacity duration-500 group-hover:opacity-80"
-                />
-                <div className="relative">
-                  <div className="mb-4 flex items-center gap-3">
-                    <span className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-primary to-accent text-primary-foreground">
-                      <featuredTool.icon className="h-6 w-6" />
-                    </span>
-                    <span className="rounded-full border border-primary/40 bg-primary/10 px-3 py-1 font-mono text-[10px] uppercase tracking-widest text-primary">
-                      Primary Platform
-                    </span>
-                  </div>
-                  <h4 className="font-heading text-2xl font-bold">
-                    {featuredTool.name}
-                  </h4>
-                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground text-pretty">
-                    {featuredTool.description}
-                  </p>
-                </div>
-              </div>
-            </Reveal>
-
-            {/* Other tools grid */}
-            <div className="grid gap-4 sm:grid-cols-2 lg:col-span-2">
-              {tools.map((tool, i) => (
-                <Reveal key={tool.name} delay={(i % 2) * 0.08}>
-                  <div className="glass group flex h-full items-center gap-3 rounded-xl p-4 transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/40">
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-secondary text-primary transition-colors duration-300 group-hover:bg-primary group-hover:text-primary-foreground">
-                      <tool.icon className="h-5 w-5" />
-                    </span>
-                    <div className="min-w-0">
-                      <p className="truncate font-medium leading-tight">
-                        {tool.name}
-                      </p>
-                      <p className="truncate text-xs text-muted-foreground">
-                        {tool.note}
-                      </p>
+          <div className="grid gap-5 md:grid-cols-3">
+            {featuredTools.map((tool, i) => (
+              <Reveal key={tool.name} delay={i * 0.08}>
+                <div className="glass gradient-border group relative h-full overflow-hidden rounded-2xl p-7">
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-full bg-primary/20 blur-3xl transition-opacity duration-500 group-hover:opacity-80"
+                  />
+                  <div className="relative">
+                    <div className="mb-4 flex flex-wrap items-center gap-3">
+                      <span className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-primary to-accent text-primary-foreground">
+                        <tool.icon className="h-6 w-6" />
+                      </span>
+                      <span className="rounded-full border border-primary/40 bg-primary/10 px-3 py-1 font-mono text-xs uppercase tracking-widest text-primary">
+                        {tool.label}
+                      </span>
                     </div>
+                    <h4 className="font-heading text-2xl font-bold">{tool.name}</h4>
+                    <p className="mt-2 text-sm font-medium text-primary">{tool.note}</p>
+                    <p className="mt-3 text-sm leading-relaxed text-muted-foreground text-pretty">
+                      {tool.description}
+                    </p>
                   </div>
-                </Reveal>
-              ))}
-            </div>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+
+          {/* Other tools grid */}
+          <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {tools.map((tool, i) => (
+              <Reveal key={tool.name} delay={(i % 2) * 0.08}>
+                <div className="glass group flex h-full items-center gap-3 rounded-xl p-4 transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/40">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-secondary text-primary transition-colors duration-300 group-hover:bg-primary group-hover:text-primary-foreground">
+                    <tool.icon className="h-5 w-5" />
+                  </span>
+                  <div className="min-w-0">
+                    <p className="truncate font-medium leading-tight">
+                      {tool.name}
+                    </p>
+                    <p className="truncate text-xs text-muted-foreground">
+                      {tool.note}
+                    </p>
+                  </div>
+                </div>
+              </Reveal>
+            ))}
           </div>
         </div>
 
