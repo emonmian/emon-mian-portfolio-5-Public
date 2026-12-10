@@ -92,12 +92,7 @@ export function Hero() {
             </div>
 
             <p className="mt-6 max-w-2xl text-pretty leading-relaxed text-muted-foreground sm:text-lg">
-              Passionate about exploring metamaterials, photonics, and optical &amp; terahertz
-              sensing systems. I enjoy working with electromagnetic and photonic simulations
-              using CST Studio Suite and Lumerical, designing MZI-based photonic circuits,
-              and integrating embedded hardware for sensing and aerospace applications.
-              Currently focused on metamaterials, optical &amp; MZI sensing, nonlinear photonics,
-              and electromagnetic research, alongside RF, mmWave, and antenna design.
+              Researcher and engineer working on label-free photonic MZI and terahertz/optical metamaterial biosensing, programmable Sb2Se3 integrated photonics, and multi-resonant metamaterials and optoelectronics. Experienced with Lumerical, CST Studio Suite, and SCAPS-1D simulations alongside RF, embedded, and electromagnetic systems.
             </p>
 
             <div className="mt-8 flex flex-wrap items-center justify-center gap-3 lg:justify-start">
