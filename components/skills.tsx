@@ -107,7 +107,7 @@ export function Skills() {
   return (
     <section id="skills" className="relative px-4 py-24 sm:px-6">
       <div className="mx-auto max-w-6xl">
-        <SectionHeading eyebrow="Expertise" title="Research Interests" />
+        <SectionHeading eyebrow="Expertise" title="Current Research Interests" />
 
         {/* 1. Current Research Interests */}
         <div className="mb-20">
