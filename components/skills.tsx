@@ -119,53 +119,53 @@ const tools: Tool[] = [
 const researchInterests: Expertise[] = [
   {
     icon: Antenna,
-    title: 'High-Gain Antenna Arrays',
-    description: 'Directive array systems for long-range links and sensing.',
+    title: 'Integrated Photonics & Optical Computing',
+    description: 'Programmable photonic circuits, MZI meshes, and optical signal processing',
   },
   {
     icon: Radar,
-    title: 'Radar Antennas & Radar Sensing',
-    description: 'Antenna front-ends and signal chains for radar detection.',
+    title: 'Photonic MZI Biosensors',
+    description: 'High-sensitivity, label-free silicon photonic MZI biosensing platforms',
   },
   {
     icon: Signal,
-    title: 'mmWave Communication Systems',
-    description: 'Millimeter-wave links for next-generation wireless.',
+    title: 'Metamaterials & Metasurfaces',
+    description: 'Functional metasurfaces and multi-resonant absorbers across microwave and THz bands',
   },
   {
     icon: Layers,
-    title: 'Metamaterial Absorbers',
-    description: 'Engineered absorbers for stealth and sensing applications.',
+    title: 'THz Sensors & Biosensing',
+    description: 'Terahertz metamaterial biosensors for biomolecular and cancer cell detection',
   },
   {
     icon: Microscope,
-    title: 'THz Sensors & Biosensing',
-    description: 'Terahertz sensing platforms for biomedical diagnostics.',
+    title: 'Optical & Fiber Sensing',
+    description: 'Fibre lasers, optical sensing, and nonlinear optics for precision monitoring',
   },
   {
     icon: Wifi,
-    title: 'Wireless Communication Systems',
-    description: 'End-to-end wireless architectures and propagation studies.',
+    title: 'Phase-Change Photonics',
+    description: 'Zero-static-power reconfigurable Sb2Se3 phase-change photonic devices',
   },
   {
     icon: Plane,
-    title: 'Aerospace Communication Platforms',
-    description: 'Communication systems for airborne and space platforms.',
+    title: 'High-Gain Antenna Arrays',
+    description: 'CMA-driven, beamforming, and gain-enhanced microstrip patch arrays',
   },
   {
     icon: Waves,
-    title: 'Electromagnetic Sensing',
-    description: 'EM-based detection for materials and environments.',
+    title: 'mmWave & RF Systems',
+    description: '77 GHz mmWave, dual-band, and directional antennas for 5G/6G and telemetry',
   },
   {
     icon: Activity,
-    title: 'Structural Health Monitoring',
-    description: 'Continuous condition assessment of engineering structures.',
+    title: 'Radar & Electromagnetic Sensing',
+    description: 'Radar sensing, RCS reduction, and EM-based material and environment detection',
   },
   {
     icon: ScanLine,
-    title: 'Aircraft Crack Detection',
-    description: 'EM-based fatigue and crack detection for aircraft safety.',
+    title: 'Structural Health Monitoring',
+    description: 'Aerospace structural health monitoring and non-destructive crack detection',
   },
 ]
 
