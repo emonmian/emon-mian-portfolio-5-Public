@@ -13,7 +13,7 @@ type GalleryItem = {
   poster?: string
 }
 
-type Project = {
+export type Project = {
   image: string
   title: string
   desc: string
@@ -491,8 +491,9 @@ function Lightbox({
   )
 }
 
-export function Projects() {
+export function Projects({ featuredProject }: { featuredProject?: Project }) {
   const [activeGallery, setActiveGallery] = useState<Project | null>(null)
+  const allProjects = featuredProject ? [featuredProject, ...projects] : projects
 
   return (
     <section id="projects" className="relative px-4 py-24 sm:px-6">
@@ -504,7 +505,7 @@ export function Projects() {
         />
 
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {projects.map((project, i) => (
+          {allProjects.map((project, i) => (
             <Reveal key={project.title} delay={(i % 3) * 0.1}>
               <article className="glass gradient-border group flex h-full flex-col overflow-hidden rounded-2xl">
                 <div className="relative aspect-[16/10] overflow-hidden">
