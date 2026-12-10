@@ -1,4 +1,4 @@
-import { Rocket, FlaskConical, Calendar } from 'lucide-react'
+import { Rocket, FlaskConical, Calendar, ExternalLink } from 'lucide-react'
 import { SectionHeading } from '@/components/section-heading'
 import { Reveal } from '@/components/reveal'
 
@@ -9,6 +9,7 @@ const experiences = [
     company: 'DhumketuX Defense',
     subtitle: "Bangladesh's First Rocket Company",
     date: 'Feb 2023 – Feb 2024',
+    certificate: '/certificates/dhumketux-recognition.jpeg',
     points: [
       'Designed 433 MHz high-gain Yagi-Uda antenna (~10 dB gain)',
       'CST Studio Suite simulation and optimization',
@@ -25,7 +26,8 @@ const experiences = [
     role: 'Research Analyst (Remote)',
     company: 'Softsasi NextGen Research',
     subtitle: 'Remote Research Position',
-    date: 'Dec 2025 – Present',
+    date: 'Nov 2025 – Nov 2026',
+    certificate: '/certificates/softsasi-internship.jpg',
     points: [
       'THz Biosensing Research',
       'Metamaterial Design',
@@ -84,6 +86,16 @@ export function Experience() {
                     </li>
                   ))}
                 </ul>
+                <a
+                  href={exp.certificate}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`View ${exp.company} certificate (opens in a new tab)`}
+                  className="mt-6 inline-flex items-center gap-2 rounded-xl border border-primary/40 bg-primary/10 px-4 py-2 text-sm font-medium text-primary transition-colors hover:bg-primary/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                >
+                  View Certificate
+                  <ExternalLink aria-hidden="true" className="h-4 w-4" />
+                </a>
               </div>
             </Reveal>
           ))}

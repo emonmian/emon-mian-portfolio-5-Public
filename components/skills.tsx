@@ -1,14 +1,10 @@
 'use client'
 
 import {
-  Radio,
   Antenna,
   Waves,
-  Radar,
   Layers,
   Microscope,
-  Activity,
-  ScanLine,
   Sigma,
   LineChart,
   BookMarked,
@@ -16,8 +12,6 @@ import {
   Table2,
   BarChart3,
   Signal,
-  Wifi,
-  Plane,
   Zap,
   type LucideIcon,
 } from 'lucide-react'
@@ -30,67 +24,41 @@ type Expertise = {
   description: string
 }
 
-const coreExpertise: Expertise[] = [
-  {
-    icon: Radio,
-    title: 'RF & Microwave Engineering',
-    description: 'High-frequency circuit and system design across RF and microwave bands.',
-  },
-  {
-    icon: Antenna,
-    title: 'Antenna Design & Array Antennas',
-    description: 'Single-element and phased array antennas for high-gain applications.',
-  },
-  {
-    icon: Waves,
-    title: 'Electromagnetic Simulation',
-    description: 'Full-wave EM modeling, parametric studies, and optimization.',
-  },
-  {
-    icon: Radar,
-    title: 'Radar & Sensing Systems',
-    description: 'Radar front-ends and sensing architectures for detection systems.',
-  },
-  {
-    icon: Layers,
-    title: 'Metamaterials & EM Absorbers',
-    description: 'Engineered surfaces for near-unity electromagnetic absorption.',
-  },
-  {
-    icon: Microscope,
-    title: 'THz Biosensing',
-    description: 'Terahertz metamaterial sensors for label-free biological detection.',
-  },
-  {
-    icon: Activity,
-    title: 'Structural Health Monitoring',
-    description: 'Non-destructive evaluation of structural integrity over time.',
-  },
-  {
-    icon: ScanLine,
-    title: 'Aircraft Crack Detection',
-    description: 'Electromagnetic techniques for detecting fatigue cracks in aircraft.',
-  },
-]
-
 type Tool = {
   icon: LucideIcon
   name: string
   note: string
 }
 
-const featuredTool = {
-  icon: Waves,
-  name: 'CST Studio Suite',
-  note: 'Primary simulation platform',
-  description:
-    'Primary electromagnetic simulation environment for antenna, metamaterial, and absorber design — used for full-wave analysis, parametric sweeps, and field visualization across GHz and THz regimes.',
-}
+const featuredTools = [
+  {
+    icon: Waves,
+    name: 'CST Studio Suite',
+    label: 'Primary Platform',
+    note: 'Primary EM & Metamaterial Suite',
+    description:
+      'Full-wave electromagnetic simulation for antennas, metamaterial & THz absorbers, parametric sweeps, and field analysis.',
+  },
+  {
+    icon: Antenna,
+    name: 'Ansys HFSS',
+    label: 'Core Simulation',
+    note: '3D EM & Wave Solver',
+    description:
+      'High-frequency 3D electromagnetic simulation and wave/scattering analysis for antennas, RF/mmWave, and metamaterials.',
+  },
+  {
+    icon: Zap,
+    name: 'Lumerical',
+    label: 'Core Simulation',
+    note: 'Photonic & Optical Simulation',
+    description:
+      'Photonic device, waveguide/MZI, and optical/terahertz simulation and mode/circuit modeling.',
+  },
+]
 
 const tools: Tool[] = [
-  { icon: Antenna, name: 'Ansys HFSS', note: 'Full-wave EM solver' },
   { icon: Signal, name: 'ADS', note: 'RF/microwave circuits' },
-  { icon: Zap, name: 'Lumerical', note: 'Photonics & THz' },
   { icon: Sigma, name: 'MATLAB', note: 'Analysis & scripting' },
   { icon: LineChart, name: 'OriginPro', note: 'Scientific plotting' },
   { icon: BookMarked, name: 'EndNote', note: 'Reference management' },
@@ -101,54 +69,19 @@ const tools: Tool[] = [
 
 const researchInterests: Expertise[] = [
   {
-    icon: Antenna,
-    title: 'High-Gain Antenna Arrays',
-    description: 'Directive array systems for long-range links and sensing.',
-  },
-  {
-    icon: Radar,
-    title: 'Radar Antennas & Radar Sensing',
-    description: 'Antenna front-ends and signal chains for radar detection.',
-  },
-  {
-    icon: Signal,
-    title: 'mmWave Communication Systems',
-    description: 'Millimeter-wave links for next-generation wireless.',
-  },
-  {
-    icon: Layers,
-    title: 'Metamaterial Absorbers',
-    description: 'Engineered absorbers for stealth and sensing applications.',
-  },
-  {
     icon: Microscope,
-    title: 'THz Sensors & Biosensing',
-    description: 'Terahertz sensing platforms for biomedical diagnostics.',
-  },
-  {
-    icon: Wifi,
-    title: 'Wireless Communication Systems',
-    description: 'End-to-end wireless architectures and propagation studies.',
-  },
-  {
-    icon: Plane,
-    title: 'Aerospace Communication Platforms',
-    description: 'Communication systems for airborne and space platforms.',
+    title: 'Optical Sensing & Photonic Biosensing',
+    description: 'High-sensitivity, label-free Mach-Zehnder interferometer (MZI) and terahertz/optical metamaterial sensors for biomolecular and cancer cell detection.',
   },
   {
     icon: Waves,
-    title: 'Electromagnetic Sensing',
-    description: 'EM-based detection for materials and environments.',
+    title: 'Integrated Photonics & Nonlinear/Guided-Wave Optics',
+    description: 'Programmable photonic integrated circuits (PICs), phase-change (Sb2Se3) waveguide devices, and optical signal processing.',
   },
   {
-    icon: Activity,
-    title: 'Structural Health Monitoring',
-    description: 'Continuous condition assessment of engineering structures.',
-  },
-  {
-    icon: ScanLine,
-    title: 'Aircraft Crack Detection',
-    description: 'EM-based fatigue and crack detection for aircraft safety.',
+    icon: Layers,
+    title: 'Metamaterials, Metasurfaces & Optoelectronics',
+    description: 'Multi-resonant absorbers, functional metasurfaces, and optoelectronic device modeling across optical and terahertz regimes.',
   },
 ]
 
@@ -174,22 +107,13 @@ export function Skills() {
   return (
     <section id="skills" className="relative px-4 py-24 sm:px-6">
       <div className="mx-auto max-w-6xl">
-        <SectionHeading
-          eyebrow="Expertise"
-          title="Technical & research profile"
-          description="A research-focused overview of core competencies, simulation tools, and active areas of interest in RF, electromagnetics, and sensing."
-        />
+        <SectionHeading eyebrow="Expertise" title="Current Research Interests" />
 
-        {/* 1. Core Expertise */}
+        {/* 1. Current Research Interests */}
         <div className="mb-20">
-          <Reveal>
-            <h3 className="mb-6 font-heading text-xl font-semibold tracking-tight sm:text-2xl">
-              Core Expertise
-            </h3>
-          </Reveal>
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {coreExpertise.map((item, i) => (
-              <ExpertiseCard key={item.title} item={item} delay={(i % 4) * 0.08} />
+          <div className="grid gap-5 md:grid-cols-3">
+            {researchInterests.map((item, i) => (
+              <ExpertiseCard key={item.title} item={item} delay={i * 0.08} />
             ))}
           </div>
         </div>
@@ -201,69 +125,56 @@ export function Skills() {
               Research Tools &amp; Software
             </h3>
           </Reveal>
-          <div className="grid gap-5 lg:grid-cols-3">
-            {/* Featured CST card */}
-            <Reveal className="lg:row-span-2">
-              <div className="glass gradient-border group relative flex h-full flex-col justify-between overflow-hidden rounded-2xl p-7">
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-full bg-primary/20 blur-3xl transition-opacity duration-500 group-hover:opacity-80"
-                />
-                <div className="relative">
-                  <div className="mb-4 flex items-center gap-3">
-                    <span className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-primary to-accent text-primary-foreground">
-                      <featuredTool.icon className="h-6 w-6" />
-                    </span>
-                    <span className="rounded-full border border-primary/40 bg-primary/10 px-3 py-1 font-mono text-[10px] uppercase tracking-widest text-primary">
-                      Primary Platform
-                    </span>
-                  </div>
-                  <h4 className="font-heading text-2xl font-bold">
-                    {featuredTool.name}
-                  </h4>
-                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground text-pretty">
-                    {featuredTool.description}
-                  </p>
-                </div>
-              </div>
-            </Reveal>
-
-            {/* Other tools grid */}
-            <div className="grid gap-4 sm:grid-cols-2 lg:col-span-2">
-              {tools.map((tool, i) => (
-                <Reveal key={tool.name} delay={(i % 2) * 0.08}>
-                  <div className="glass group flex h-full items-center gap-3 rounded-xl p-4 transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/40">
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-secondary text-primary transition-colors duration-300 group-hover:bg-primary group-hover:text-primary-foreground">
-                      <tool.icon className="h-5 w-5" />
-                    </span>
-                    <div className="min-w-0">
-                      <p className="truncate font-medium leading-tight">
-                        {tool.name}
-                      </p>
-                      <p className="truncate text-xs text-muted-foreground">
-                        {tool.note}
-                      </p>
+          <div className="grid gap-5 md:grid-cols-3">
+            {featuredTools.map((tool, i) => (
+              <Reveal key={tool.name} delay={i * 0.08}>
+                <div className="glass gradient-border group relative h-full overflow-hidden rounded-2xl p-7">
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-full bg-primary/20 blur-3xl transition-opacity duration-500 group-hover:opacity-80"
+                  />
+                  <div className="relative">
+                    <div className="mb-4 flex flex-wrap items-center gap-3">
+                      <span className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-primary to-accent text-primary-foreground">
+                        <tool.icon className="h-6 w-6" />
+                      </span>
+                      <span className="rounded-full border border-primary/40 bg-primary/10 px-3 py-1 font-mono text-xs uppercase tracking-widest text-primary">
+                        {tool.label}
+                      </span>
                     </div>
+                    <h4 className="font-heading text-2xl font-bold">{tool.name}</h4>
+                    <p className="mt-2 text-sm font-medium text-primary">{tool.note}</p>
+                    <p className="mt-3 text-sm leading-relaxed text-muted-foreground text-pretty">
+                      {tool.description}
+                    </p>
                   </div>
-                </Reveal>
-              ))}
-            </div>
+                </div>
+              </Reveal>
+            ))}
           </div>
-        </div>
 
-        {/* 3. Research Interests */}
-        <div>
-          <Reveal>
-            <h3 className="mb-6 font-heading text-xl font-semibold tracking-tight sm:text-2xl">
-              Research Interests
-            </h3>
-          </Reveal>
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {researchInterests.map((item, i) => (
-              <ExpertiseCard key={item.title} item={item} delay={(i % 4) * 0.08} />
+          {/* Other tools grid */}
+          <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {tools.map((tool, i) => (
+              <Reveal key={tool.name} delay={(i % 2) * 0.08}>
+                <div className="glass group flex h-full items-center gap-3 rounded-xl p-4 transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/40">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-secondary text-primary transition-colors duration-300 group-hover:bg-primary group-hover:text-primary-foreground">
+                    <tool.icon className="h-5 w-5" />
+                  </span>
+                  <div className="min-w-0">
+                    <p className="truncate font-medium leading-tight">
+                      {tool.name}
+                    </p>
+                    <p className="truncate text-xs text-muted-foreground">
+                      {tool.note}
+                    </p>
+                  </div>
+                </div>
+              </Reveal>
             ))}
           </div>
         </div>
+
       </div>
     </section>
   )
