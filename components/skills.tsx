@@ -111,11 +111,6 @@ export function Skills() {
 
         {/* 1. Current Research Interests */}
         <div className="mb-20">
-          <Reveal>
-            <h3 className="mb-6 font-heading text-xl font-semibold tracking-tight sm:text-2xl">
-              Current Research Interests
-            </h3>
-          </Reveal>
           <div className="grid gap-5 md:grid-cols-3">
             {researchInterests.map((item, i) => (
               <ExpertiseCard key={item.title} item={item} delay={i * 0.08} />

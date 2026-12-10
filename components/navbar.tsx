@@ -12,7 +12,7 @@ const links = [
   { label: 'Publications', href: '#publications' },
   { label: 'Research', href: '#research' },
   { label: 'Projects', href: '#projects' },
-  { label: 'Skills', href: '#skills' },
+  { label: 'Current Research Interests', href: '#skills' },
   { label: 'Awards', href: '#awards' },
   { label: 'Certifications', href: '#certifications' },
   { label: 'Certificates', href: '#all-certificates' },
