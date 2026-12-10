@@ -28,7 +28,7 @@ const manuscripts = [
   {
     title: 'Zero-Static-Power, Reconfigurable Silicon Photonic MZI Biosensor with 4-Bit Sb2Se3 Phase-Change Biasing for Multi-Stage Cancer Cell Detection',
     researchArea: 'Silicon Photonics • MZI Biosensors • Phase-Change Materials',
-    manuscriptUrl: '/manuscripts/sb2se3-mzi-biosensor.pdf',
+    manuscriptUrl: '/manuscripts/Zero_Static_Power_4Bit_Sb2Se3_MZI_Biosensor_Manuscript_Q1.pdf',
   },
   {
     title: 'Zero-Static-Power 4-Bit Programmable Photonic MAC Engine Based on Ultra-Low-Loss Sb2Se3 Phase-Change Mach-Zehnder Interferometers in an SU(4) Clements Mesh',

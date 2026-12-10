@@ -1,3 +1,5 @@
+import { cms } from '@/lib/cms'
+import type { Project } from '@/components/projects'
 import { ParticleBackground } from '@/components/particle-background'
 import { Navbar } from '@/components/navbar'
 import { Hero } from '@/components/hero'
@@ -15,7 +17,22 @@ import { AllCertificates } from '@/components/all-certificates'
 import { Contact } from '@/components/contact'
 import { Footer } from '@/components/footer'
 
-export default function Page() {
+export default async function Page() {
+  const entry = await cms.getEntry(
+    'projects',
+    'zero-static-power-silicon-photonic-mzi-biosensor',
+  )
+  const featuredProject: Project | undefined =
+    entry?.data.status === 'published'
+      ? {
+          image: entry.data.image,
+          title: entry.data.title,
+          desc: entry.data.description,
+          metrics: entry.data.metrics,
+          tags: entry.data.tags,
+        }
+      : undefined
+
   return (
     <>
       <ParticleBackground />
@@ -28,7 +45,7 @@ export default function Page() {
         <Experience />
         <Publications />
         <Research />
-        <Projects />
+        <Projects featuredProject={featuredProject} />
         <Skills />
         <Awards />
         <Certifications />
