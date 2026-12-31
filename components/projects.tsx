@@ -2,7 +2,8 @@
 
 import { useState, useEffect, useCallback } from 'react'
 import Image from 'next/image'
-import { X, ChevronLeft, ChevronRight, Images, Play } from 'lucide-react'
+import { X, ChevronLeft, ChevronRight, Images, Play, ExternalLink } from 'lucide-react'
+import { Button } from '@/components/ui/button'
 import { SectionHeading } from '@/components/section-heading'
 import { Reveal } from '@/components/reveal'
 
@@ -503,6 +504,25 @@ export function Projects({ featuredProject }: { featuredProject?: Project }) {
           title="Engineering portfolio"
           description="Selected hardware, antenna, and simulation projects spanning RF, embedded systems, and biosensing."
         />
+
+        <div className="-mt-8 mb-8 flex justify-center">
+          <Button
+            size="lg"
+            variant="outline"
+            nativeButton={false}
+            render={
+              <a
+                href="/dual-band-antenna-demo.html"
+                target="_blank"
+                rel="noopener noreferrer"
+              />
+            }
+            className="h-11 gap-2 rounded-full border-primary/50 bg-primary/10 px-5 text-primary shadow-md shadow-primary/10 transition-all duration-300 hover:-translate-y-0.5 hover:border-primary hover:bg-primary/15 hover:text-primary hover:shadow-lg hover:shadow-primary/25"
+          >
+            Interactive EM Physics &amp; Blog
+            <ExternalLink data-icon="inline-end" aria-hidden="true" />
+          </Button>
+        </div>
 
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {allProjects.map((project, i) => (
