@@ -36,9 +36,9 @@ const manuscripts = [
     manuscriptUrl: '/manuscripts/sb2se3-photonic-mac.pdf',
   },
   {
-    title: 'Characteristic Mode Analysis-Driven 77 GHz Millimeter-Wave Microstrip Patch Antenna Array for High-Sensitivity Aerospace Structural Health Monitoring',
-    researchArea: 'Millimeter-Wave Antennas • Characteristic Mode Analysis • Structural Health Monitoring',
-    manuscriptUrl: '/manuscripts/77ghz-antenna-array.pdf',
+    title: 'Characteristic Mode Analysis-Driven 77 GHz Millimeter-Wave Microstrip Patch Antenna Array for Non-Contact Aircraft Surface Crack Detection',
+    researchArea: 'Working Manuscript (2026) • Single-Author Research (Full-Wave 3D EM, CMA & Coupled Thermo-Mechanical FEA)',
+    manuscriptUrl: '/manuscripts/CMA_77GHz_mmWave_Patch_Array_Aerospace_SHM_Manuscript_Final_v2.pdf',
     note: 'Still working on this manuscript/study now.',
   },
 ]
